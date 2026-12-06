@@ -146,3 +146,27 @@ p,.case-details li{text-align:left;text-indent:0;word-break:keep-all;overflow-wr
 }
 
 @media(max-width:640px){.about-statement>span{display:block}.about-evidence .evidence-outcome{display:inline-block;max-width:100%}}
+
+/* A short entrance on page load; normal styles keep content visible without motion. */
+@keyframes hero-arrive{
+  from{opacity:0;translate:0 18px}
+  to{opacity:1;translate:0 0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero-copy>.eyebrow,
+  .hero h1,
+  .hero-name,
+  .hero-description>p,
+  .hero-cta,
+  .hero>.portrait-block{
+    animation:hero-arrive .62s cubic-bezier(.2,.8,.2,1) backwards;
+    animation-delay:var(--hero-delay,0s);
+  }
+  .hero h1{--hero-delay:.08s}
+  .hero-name{--hero-delay:.18s}
+  .hero-description>p:first-child{--hero-delay:.28s}
+  .hero-description>p+p{--hero-delay:.36s}
+  .hero-cta{--hero-delay:.46s}
+  .hero>.portrait-block{--hero-delay:.54s}
+  .hero:focus-within .hero-cta{animation:none}
+}
