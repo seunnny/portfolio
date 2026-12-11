@@ -500,5 +500,15 @@ p,.case-details li{text-align:left;text-indent:0;word-break:keep-all;overflow-wr
 .interest-ending{display:block;margin-top:14px;color:var(--ink)}
 .interest-ending strong,strong.interest-ending{font-weight:700}
 
-/* Shared cast shadow for all personal-interest icons. */
-.interest-baseball img,.interest-dialog-icon{filter:drop-shadow(0 5px 5px rgba(54,48,36,.14))}
+/* Slightly richer icon colours, with one consistent cast shadow. */
+.interest-baseball img,.interest-dialog-icon{filter:saturate(1.22) contrast(1.08) drop-shadow(0 5px 5px rgba(54,48,36,.14))}
+.interest-music img,#music-dialog .interest-dialog-icon{filter:saturate(1.04) contrast(1.18) brightness(.98) drop-shadow(0 5px 5px rgba(54,48,36,.14))}
+.interest-sound-toggle{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--muted);font-size:11px;line-height:1.4}
+.interest-sound-toggle:hover{color:var(--ink);border-color:#d9cc77}
+.interest-sound-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.interest-sound-toggle[aria-pressed=true]{background:#fffbea;color:#74621d}
+.interest-sound-toggle .sound-muted{display:none}
+.interest-sound-toggle[aria-pressed=false] .sound-muted{display:block}
+.interest-sound-toggle[aria-pressed=false] .sound-waves{display:none}
+.interest-sound-toggle:disabled{cursor:default;opacity:.6}
+@media(max-width:640px){.portrait-block{margin-bottom:34px}}

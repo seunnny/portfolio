@@ -26,6 +26,7 @@ python3 -m http.server 4174 --directory dist --bind 127.0.0.1
 - `dist/content.js`: 프로젝트와 인턴 업무 내용
 - `dist/app.js`: 폴더 탭, 상세 내용, 슬라이드 갤러리, 이미지 확대와 복사
 - `dist/styles.css`: 레몬 버터 색상과 반응형 레이아웃
+- `dist/interest-audio.js`: 관심사 아이콘 효과음과 소리 설정 저장
 - `dist/assets/`: 캐릭터, 서비스 화면, 기술 로고
 
 ## Vercel 배포
@@ -44,6 +45,7 @@ GitHub 저장소를 Vercel에 연결합니다. 저장소 루트를 프로젝트 
 ```sh
 node --check dist/content.js
 node --check dist/app.js
+node --check dist/interest-audio.js
 git diff --check
 ```
 
@@ -51,3 +53,5 @@ git diff --check
 
 기술 로고는 Devicon 및 Simple Icons를 사용합니다. 출처는 `dist/assets/skills/SOURCES.md`에 기록했습니다.
 글꼴은 Pretendard CDN을 사용합니다.
+
+관심사 효과음은 Creative Claw의 ElevenLabs Sound Effects v2로 제작했으며, 음악 아이콘은 Web Audio로 짧은 세 음을 합성합니다. 효과음은 클릭할 때만 재생하며 소리 설정은 브라우저에 저장됩니다.
