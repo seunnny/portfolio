@@ -524,12 +524,13 @@ window.PORTFOLIO = {
       "height": 1688
     },
     {
-      "src": "assets/safy-report.webp",
+      "src": "assets/safy-report-examples.webp",
+      "examplePhotos": true,
       "title": "시민 제보 처리 이력",
       "alt": "접수 상태와 처리 중 안내를 표시하는 시민 제보 상세 화면",
       "caption": "시민 제보 처리 이력",
-      "width": 650,
-      "height": 1407
+      "width": 852,
+      "height": 1846
     },
     {
       "src": "assets/safy-admin-report-demo.png",
@@ -540,12 +541,13 @@ window.PORTFOLIO = {
       "height": 1125
     },
     {
-      "src": "assets/safy-monitoring.webp",
+      "src": "assets/safy-monitoring-examples.webp",
+      "examplePhotos": true,
       "title": "관리자 실시간 모니터링",
       "alt": "제보 유형과 위험도 필터, 관제 카드를 보여주는 관리자 모니터링 화면",
       "caption": "관리자 실시간 모니터링",
-      "width": 1800,
-      "height": 1125
+      "width": 1587,
+      "height": 991
     }
   ],
   "reflectionTitle": "데이터가 사용자에게 전달되는 마지막 단계까지",
@@ -579,7 +581,7 @@ window.PORTFOLIO = {
     "expo-image-picker",
     "S3 업로드 연동"
   ],
-  "image": "assets/eodilog-photos.webp",
+  "image": "assets/eodilog-photos-examples.webp",
   "imageAlt": "어디로그 여행 사진 분류 화면",
   "intro": "장소·사진·경비를 동행과 함께 정리하고 여행을 기록하는 모바일 앱입니다.",
   "contribution": "Expo 앱의 초기 구조를 정리하고 장소 추출·사진 정리·평가·경비·여행 기록 화면을 구현했습니다.",
@@ -681,11 +683,12 @@ window.PORTFOLIO = {
   ],
   "images": [
     {
-      "src": "assets/eodilog-home.webp",
+      "src": "assets/eodilog-home-examples.webp",
+      "examplePhotos": true,
       "alt": "지도에서 여행 지역과 추천 여행을 살펴보는 어디로그 메인 홈 화면",
       "caption": "지도에서 시작하는 여행 탐색 · 테스트 모드",
-      "width": 780,
-      "height": 1688
+      "width": 853,
+      "height": 1844
     },
     {
       "src": "assets/eodilog-places.webp",
@@ -695,11 +698,12 @@ window.PORTFOLIO = {
       "height": 1407
     },
     {
-      "src": "assets/eodilog-photos.webp",
+      "src": "assets/eodilog-photos-examples.webp",
+      "examplePhotos": true,
       "alt": "어디로그 사진 분류 화면",
       "caption": "여행 사진 정리 · 테스트 모드",
-      "width": 650,
-      "height": 1407
+      "width": 853,
+      "height": 1844
     },
     {
       "src": "assets/eodilog-expenses.webp",
@@ -709,18 +713,20 @@ window.PORTFOLIO = {
       "height": 1688
     },
     {
-      "src": "assets/eodilog-record.webp",
+      "src": "assets/eodilog-record-examples.webp",
+      "examplePhotos": true,
       "alt": "사진과 코스, 평가, 경비를 모아 보여주는 여행 기록 화면",
       "caption": "사진·평가·경비를 모은 여행 기록 · 테스트 모드",
-      "width": 780,
-      "height": 1688
+      "width": 853,
+      "height": 1844
     },
     {
-      "src": "assets/eodilog-photo-link.webp",
+      "src": "assets/eodilog-photo-link-examples.webp",
+      "examplePhotos": true,
       "alt": "장소가 지정되지 않은 사진을 선택해 여행 장소에 연결하는 화면",
       "caption": "선택한 사진을 여행 장소에 연결 · 테스트 모드",
-      "width": 780,
-      "height": 1688
+      "width": 853,
+      "height": 1844
     }
   ],
   "reflectionTitle": "실패와 재시도까지 고려하는 데이터 흐름",

@@ -40,9 +40,10 @@
   const screenNames = ['지도 홈', '장소 추출', '사진 정리', '공동 경비', '여행 기록', '사진 장소 연결'];
   const hasStory = (project) => ['eodilog', 'fit', 'safy', 'sqlp', 'galsu'].includes(project.id);
   const screenName = (project, index) => project.images[index].title || screenNames[index];
+  const screenCaption = (project, index) => screenName(project, index) + (project.images[index].examplePhotos ? ' · 예시 사진' : '');
   const screenFigure = (project, index) => {
     const img = project.images[index];
-    return `<figure class="story-screen"><button class="screen-zoom" data-screen="${index}" aria-label="${escape(screenName(project, index))} 화면 크게 보기"><img src="${img.src}" alt="${escape(img.alt)}" width="${img.width}" height="${img.height}" loading="lazy"><span class="zoom-label" aria-hidden="true">크게 보기 ↗</span></button><figcaption><strong>${escape(screenName(project, index))}</strong></figcaption></figure>`;
+    return `<figure class="story-screen"><button class="screen-zoom" data-screen="${index}" aria-label="${escape(screenName(project, index))} 화면 크게 보기"><img src="${img.src}" alt="${escape(img.alt)}" width="${img.width}" height="${img.height}" loading="lazy"><span class="zoom-label" aria-hidden="true">크게 보기 ↗</span></button><figcaption><strong>${escape(screenCaption(project, index))}</strong></figcaption></figure>`;
   };
   const fitIntro = (project) => `<section class="story-overview fit-overview"><div class="story-overview-heading"><p class="eyebrow">FROM COMPANY TO CAREER</p><h3>기업을 이해하고,<br>나의 지원을 준비하기</h3><p>공시 기반 기업 분석부터 AI 자기소개서 검토와 모의 면접까지.</p></div>${screenFigure(project, 0)}<ol class="fit-service-steps"><li><span>01</span>기업 분석</li><li><span>02</span>자기소개서 검토</li><li><span>03</span>모의 면접</li></ol></section>`;
   const galsuIntro = (project) => `<section class="story-overview fit-overview"><div class="story-overview-heading"><p class="eyebrow">A ROUTE FOR EVERYONE</p><h3>가고 싶은 곳까지,<br>나에게 맞는 길로</h3><p>이동 조건을 고르고, 장소와 동선을 함께 살펴봅니다.</p></div>${screenFigure(project, 0)}</section>`;
@@ -88,7 +89,7 @@
       if (current) button.dataset.screen = String(i);
       else button.removeAttribute('data-screen');
     });
-    gallery.querySelector('[data-carousel-name]').textContent = screenName(activeProject, galleryIndex);
+    gallery.querySelector('[data-carousel-name]').textContent = screenCaption(activeProject, galleryIndex);
     gallery.querySelector('[data-carousel-position]').textContent = `${galleryIndex + 1} / ${count}`;
   };
   dialogContent.addEventListener('click', (event) => {
@@ -109,7 +110,7 @@
     const img = activeProject.images[activeImage];
     imageViewer.querySelector('#image-full').src = img.src;
     imageViewer.querySelector('#image-full').alt = img.alt;
-    imageViewer.querySelector('#image-caption').textContent = screenName(activeProject, activeImage);
+    imageViewer.querySelector('#image-caption').textContent = screenCaption(activeProject, activeImage);
     imageViewer.classList.toggle('image-viewer-wide', img.width > img.height);
     imageViewer.querySelector('#image-position').textContent = `${activeProject.name} · ${activeImage + 1} / ${activeProject.images.length}`;
     imageViewer.scrollTop = 0;
