@@ -281,7 +281,7 @@ window.PORTFOLIO = {
     "data",
     "frontend"
   ],
-  "title": "공시 기반 기업 분석과 자기소개서·면접 준비 서비스",
+  "title": "DART 공시 데이터 기반 기업 분석·자기소개서 코칭·AI 면접 서비스",
   "summary": "기업의 사업·재무 정보를 살펴보고, AI 자기소개서 검토와 모의 면접으로 지원을 준비할 수 있는 서비스입니다.",
   "period": "2026.08.17 — 10.02",
   "team": "5명",
@@ -441,7 +441,7 @@ window.PORTFOLIO = {
     "SCSS",
     "Kakao Map"
   ],
-  "image": "assets/safy.webp",
+  "image": "assets/safy-demo.png",
   "imageAlt": "SAFY 관리자 콘솔의 지도와 제보 목록",
   "intro": "시민은 혼잡·위험 상황을 확인하고 제보하며, 관리자는 제보 처리와 지역 모니터링을 수행하는 서비스입니다.",
   "contribution": "시민 앱과 관리자 콘솔의 공통 구조를 설계하고, 상황 확인·제보 기능과 관리자 화면을 구현했습니다. 이후 시민 앱 전체 API 연동과 양쪽 화면의 QA·사용성 개선을 담당했습니다.",
@@ -508,7 +508,7 @@ window.PORTFOLIO = {
       "height": 1688
     },
     {
-      "src": "assets/safy.webp",
+      "src": "assets/safy-demo.png",
       "title": "관리자 대시보드",
       "alt": "지역 지도와 제보 현황을 보여주는 SAFY 관리자 대시보드",
       "caption": "관리자 대시보드",
@@ -532,7 +532,7 @@ window.PORTFOLIO = {
       "height": 1407
     },
     {
-      "src": "assets/safy-admin-report.webp",
+      "src": "assets/safy-admin-report-demo.png",
       "title": "관리자 제보 상세",
       "alt": "여러 첨부와 배정 및 이관 이력, 처리 버튼을 보여주는 관리자 화면",
       "caption": "관리자 제보 상세",
@@ -551,7 +551,7 @@ window.PORTFOLIO = {
   "reflectionTitle": "데이터가 사용자에게 전달되는 마지막 단계까지",
   "reflection": "응답 구조와 갱신 순서, 사용자별 정보 범위를 함께 살폈습니다. 이 경험은 FIT에서 식별자·결측·단위를 화면까지 확인하는 기준이 됐습니다.",
   "contributionItems": [
-    "시민 앱·관리자 콘솔의 공통 구조 설계",
+    "시민 앱·관리자 콘솔의 공통 구조·라우팅 설계",
     "시민의 상황 확인·제보 기능과 관리자 화면 구현",
     "시민 앱 전체 API 연동과 조회·요청 상태 처리",
     "양쪽 화면의 QA·사용성 개선"
@@ -787,7 +787,7 @@ window.PORTFOLIO = {
   }
 ],
   experienceOverview: {
-  "intro": "설문 데이터를 정제·분석하고, 시각화와 보고서의 수치·해석을 검수했습니다.",
+  "intro": "설문 데이터 정제부터 분석·시각화·보고서 검수까지 맡았습니다.",
   "contribution": "사전·사후 응답자 매칭, 교육 참여 전후 변화 분석, 설문 통계표 제작, Python 텍스트 분석을 담당했습니다. 자유서술 의견을 분류하고, 분석 결과가 보고서와 뉴스레터에 정확하게 전달되도록 정리·검수했습니다.",
   "competencies": [
     "분석 데이터 정제·매칭",
@@ -799,6 +799,7 @@ window.PORTFOLIO = {
     "Excel",
     "Python",
     "pandas",
+    "NumPy",
     "matplotlib",
     "WordCloud",
     "NetworkX"

@@ -62,7 +62,7 @@
   const fitFrontend = (project) => `<section class="frontend-contribution fit-frontend"><p class="eyebrow">FRONTEND CONTRIBUTION</p><h3>${escape(project.frontend.title)}</h3><p>${escape(project.frontend.body)}</p><div class="fit-frontend-examples">${project.frontend.items.map((item, i) => `<div class="fit-frontend-example"><p>${escape(item)}</p>${screenFigure(project, [3, 4, 5][i])}</div>`).join('')}</div></section>`;
   const storyIntro = (project) => `<section class="story-overview"><div class="story-overview-heading"><p class="eyebrow">A JOURNEY TOGETHER</p><h3>함께 준비하고,<br>하나의 여행으로 기록하기</h3><p>장소를 모으고, 사진을 정리하고,<br>함께한 여행을 기록으로 남깁니다.</p></div><div class="story-preview">${[0, 2, 4].map((i) => screenFigure(project, i)).join('')}</div></section>`;
   const screenGallery = (project) => `<div class="phone-carousel ${project.images.some(img => img.width > img.height) ? 'has-landscape' : ''} ${project.images.some(img => img.height >= img.width) ? 'has-portrait' : ''}" role="region" aria-roledescription="슬라이드 갤러리" aria-label="${escape(project.name)} 서비스 화면"><div class="phone-carousel-stage">${project.images.map((img, index) => `<div class="carousel-slide ${img.width > img.height ? 'is-landscape' : ''}" style="--image-ratio:${img.width} / ${img.height}" data-slide="${index}" aria-hidden="true"><button type="button" class="carousel-screen" tabindex="-1" aria-label="${escape(screenName(project, index))} 화면 크게 보기"><img src="${img.src}" alt="${escape(img.alt)}" width="${img.width}" height="${img.height}" loading="lazy"><span class="carousel-zoom-hint" aria-hidden="true">크게 보기 ↗</span></button></div>`).join('')}<button type="button" class="carousel-arrow carousel-prev" data-carousel-step="-1" aria-label="이전 서비스 화면">←</button><button type="button" class="carousel-arrow carousel-next" data-carousel-step="1" aria-label="다음 서비스 화면">→</button></div><p class="carousel-caption" aria-live="polite" aria-atomic="true"><strong data-carousel-name></strong><span data-carousel-position></span></p></div>`;
-  const storyGallery = (project) => `<section class="story-gallery-section"><div class="story-gallery-heading"><h3>화면 모아보기</h3><span>${project.images.length} SCREENS</span></div>${screenGallery(project)}</section>`;
+  const storyGallery = (project) => `<section class="story-gallery-section"><div class="story-gallery-heading"><h3>SCREENS</h3><span>${project.images.length} SCREENS</span></div>${screenGallery(project)}</section>`;
   const imageViewer = document.createElement('dialog');
   imageViewer.className = 'image-viewer';
   imageViewer.setAttribute('aria-label', '서비스 화면 확대 보기');
@@ -256,7 +256,7 @@
 `}
       ${project.id === 'fit' ? '' : project.frontend ? `<section class="frontend-contribution"><p class="eyebrow">FRONTEND CONTRIBUTION</p><h3>${escape(project.frontend.title)}</h3><p>${escape(project.frontend.body)}</p><ul>${project.frontend.items.map((item) => `<li>${escape(item)}</li>`).join('')}</ul></section>` : ''}
       ${hasStory(project) ? storyGallery(project) : `<section><h3>서비스 화면</h3><div class="detail-gallery">${project.images.map((img) => `<figure><img src="${img.src}" alt="${escape(img.alt)}" loading="lazy"><figcaption>${escape(img.caption)}</figcaption></figure>`).join('')}</div></section>`}
-      ${project.reflection ? `<section class="reflection"><h3>${escape(project.reflectionTitle || '돌아보며')}</h3><p>${escape(project.reflection).replace(/\n/g, '<br>')}</p></section>` : ''}</div>`;
+      ${project.reflection ? `<section class="reflection"><p class="reflection-label">회고 · RETROSPECTIVE</p><h3>${escape(project.reflectionTitle || '돌아보며')}</h3><p>${escape(project.reflection).replace(/\n/g, '<br>')}</p></section>` : ''}</div>`;
       updateGallery(0);
   };
   projectButtons.forEach((button, index) => {
@@ -275,6 +275,56 @@
     });
   });
   selectProject(projectButtons[0]);
+  // Only the opening gesture advances to projects; long case studies scroll normally.
+  const projectsSection = document.querySelector('#projects');
+  let entryScrollUntil = 0;
+  let entryWheelDelta = 0;
+  let entryWheelTime = 0;
+  const entryEligible = () => window.scrollY < 80 && !document.querySelector('dialog[open]');
+  const enterProjects = () => {
+    const heading = projectsSection.querySelector('.section-heading');
+    const headerHeight = document.querySelector('.site-header').getBoundingClientRect().height;
+    entryScrollUntil = performance.now() + 1000;
+    window.scrollTo({ top: heading.getBoundingClientRect().top + window.scrollY - headerHeight - 24,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  };
+  window.addEventListener('wheel', (event) => {
+    if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    if (event.deltaY < 0) { entryScrollUntil = 0; entryWheelDelta = 0; return; }
+    if (performance.now() < entryScrollUntil) { event.preventDefault(); return; }
+    if (event.deltaY > 0 && entryEligible()) {
+      const now = performance.now();
+      entryWheelDelta = now - entryWheelTime < 200 ? entryWheelDelta + event.deltaY : event.deltaY;
+      entryWheelTime = now;
+      if (entryWheelDelta > 24) { event.preventDefault(); entryWheelDelta = 0; enterProjects(); }
+    }
+  }, { passive: false });
+  let entryTouch = null;
+  window.addEventListener('touchstart', (event) => {
+    entryTouch = event.touches.length === 1 && entryEligible() ? event.touches[0].clientY : null;
+  }, { passive: true });
+  window.addEventListener('touchend', (event) => {
+    if (entryTouch !== null && entryTouch - event.changedTouches[0].clientY > 50) enterProjects();
+    entryTouch = null;
+  }, { passive: true });
+  document.querySelectorAll('.interest-baseball').forEach((trigger) => {
+    const interestDialog = document.getElementById(trigger.getAttribute('aria-controls'));
+    trigger.addEventListener('click', () => {
+      interestDialog.showModal();
+      document.body.classList.add('dialog-open');
+      interestDialog.querySelector('.interest-close').focus({ preventScroll: true });
+    });
+    interestDialog.querySelector('.interest-close').addEventListener('click', () => interestDialog.close());
+    interestDialog.addEventListener('click', (event) => {
+      if (event.target !== interestDialog) return;
+      const bounds = interestDialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) interestDialog.close();
+    });
+    interestDialog.addEventListener('close', () => {
+      if (!document.querySelector('dialog[open]')) document.body.classList.remove('dialog-open');
+      trigger.focus({ preventScroll: true });
+    });
+  });
   let toastTimer;
   const toast = document.querySelector('#toast');
   document.querySelectorAll('[data-copy]').forEach((button) => button.addEventListener('click', async () => {

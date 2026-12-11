@@ -415,3 +415,90 @@ p,.case-details li{text-align:left;text-indent:0;word-break:keep-all;overflow-wr
   .case-dialog .case-result{font-size:13px}
   .case-dialog .eodilog-technical-notes{font-size:13px}
 }
+
+/* Compact left-aligned folder tabs and clearer supporting information. */
+.project-tabs{justify-content:flex-start}
+.folder-tab{flex:0 0 auto;padding-inline:22px 38px;min-height:60px}
+.experience-content .section-lead{max-width:none;font-size:23px;line-height:1.65;text-wrap:pretty}
+.about-columns .award-row h4{margin:0}
+.about-columns .award-row p{margin-top:6px}
+.about-columns .award-row>.award-icon{margin-top:0}
+.certificate-list p{position:relative;padding-left:16px}
+.certificate-list p::before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;border-radius:2px;background:var(--selected)}
+.dialog-body .reflection-label{font-size:10px;letter-spacing:.1em;font-weight:650;color:var(--accent);margin-bottom:10px}
+@media(max-width:640px){
+  .folder-tab{min-height:55px;padding-inline:17px 30px}
+  .experience-content .section-lead{font-size:19px;line-height:1.75}
+}
+
+/* Shared outlined actions keep the lemon accent restrained. */
+.problem-toggle{justify-content:center;gap:16px;padding:9px 15px;border:1px solid #dedac9;border-radius:7px;background:#fffefb;min-height:42px;line-height:1.5;font-weight:550;transition:background .18s,border-color .18s}
+.problem-toggle:hover{background:var(--cream);border-color:#b6a447;text-decoration:none}
+.problem-toggle .expand::before,.problem-toggle .expand::after{background:currentColor}
+.hero-cta{gap:26px;padding:10px 12px 10px 20px;border-color:var(--line);border-radius:999px;background:#fffefb;box-shadow:0 3px 12px #292a2405}
+.hero-cta span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--lemon);font-size:20px;transition:transform .18s}
+.hero-cta:hover{background:#fffefb;border-color:#c3b25c;transform:translateY(-1px)}
+.hero-cta:hover span{transform:rotate(45deg)}
+
+/* The approved upper-body avatar is the hero's main visual. */
+.hero{grid-template-columns:minmax(0,1fr) 500px;gap:32px}
+.portrait-block{margin:0;padding:0;justify-self:end}
+.portrait-block::before{display:none}
+.portrait-frame{padding:0}
+.portrait-frame img{width:100%;height:clamp(440px,66svh,620px);object-fit:contain;object-position:center bottom;mask-image:linear-gradient(to bottom,#000 0%,#000 91%,transparent 100%)}
+@media(min-width:641px) and (max-width:1000px){
+  .hero{grid-template-columns:minmax(0,1fr) 330px;gap:24px}
+  .portrait-frame img{height:450px}
+}
+@media(max-width:640px){
+  .hero{grid-template-columns:1fr;gap:28px;padding-bottom:24px}
+  .portrait-block{width:min(100%,300px);justify-self:center;padding:0}
+  .portrait-frame img{height:320px}
+}
+
+/* A small personal interest beside the portrait. */
+.interest-baseball{position:absolute;right:-12px;top:12%;z-index:1;width:88px;padding:0;background:transparent;display:grid;justify-items:center;gap:0}
+.interest-baseball img{width:86px;height:92px;transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.interest-baseball span{font-size:11px;color:var(--muted);padding:3px 9px;background:#fffef8e8;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+@media(hover:hover){.interest-baseball:hover img{transform:translateY(-7px) rotate(12deg)}}
+.interest-baseball:focus-visible img{transform:translateY(-5px) rotate(8deg)}
+.interest-dialog{width:min(430px,calc(100% - 36px));max-height:calc(100dvh - 40px);margin:auto;padding:42px 26px 38px;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);text-align:center;box-shadow:0 18px 80px #292a2420}
+.interest-dialog::backdrop{background:#292a244a;backdrop-filter:blur(4px)}
+.interest-close{position:absolute;right:12px;top:10px;padding:10px;background:transparent;font-size:12px;color:var(--muted);border-radius:5px}
+.interest-dialog-icon{margin:0 auto 18px}
+.interest-dialog .eyebrow{font-size:9px;color:var(--accent);margin-bottom:12px}
+.interest-dialog h2{font-size:25px;line-height:1.5;letter-spacing:-.04em}
+@media(max-width:1000px){.interest-baseball{right:-14px;top:8%;width:72px}.interest-baseball img{width:70px;height:75px}}
+@media(max-width:640px){.interest-baseball{right:-8px;top:6%}.interest-dialog h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.interest-baseball:hover img,.interest-baseball:focus-visible img{transform:none}}
+
+.interest-books{right:auto;left:4px;top:14%;width:102px}
+.interest-books img{width:102px;height:97px}
+@media(hover:hover){.interest-books:hover img{transform:translateY(-7px) rotate(-8deg)}}
+.interest-books:focus-visible img{transform:translateY(-5px) rotate(-5deg)}
+@media(max-width:1000px){.interest-books{left:-10px;right:auto;top:11%;width:82px}.interest-books img{width:82px;height:78px}}
+@media(max-width:640px){.interest-books{left:-9px;top:13%}}
+@media(prefers-reduced-motion:reduce){.interest-books:hover img,.interest-books:focus-visible img{transform:none}}
+
+/* Four interests frame the portrait without covering the face. */
+.interest-music{right:-14px;top:55%;width:96px}
+.interest-music img{width:96px;height:96px}
+.interest-dev{right:auto;left:-14px;top:53%;width:106px}
+.interest-dev img{width:106px;height:92px}
+.interest-dialog .interest-description{margin:16px auto 0;max-width:31ch;font-size:14px;line-height:1.9;color:var(--muted)}
+@media(hover:hover){.interest-music:hover img{transform:translateY(-6px) rotate(-9deg)}.interest-dev:hover img{transform:translateY(-6px) rotate(5deg)}}
+@media(max-width:1000px){
+  .interest-music{right:-18px;top:57%;width:76px}.interest-music img{width:76px;height:76px}
+  .interest-dev{left:-18px;right:auto;top:54%;width:82px}.interest-dev img{width:82px;height:72px}
+}
+@media(max-width:640px){
+  .interest-music{right:-12px;top:60%;width:68px}.interest-music img{width:68px;height:68px}
+  .interest-dev{left:-12px;top:54%;width:74px}.interest-dev img{width:74px;height:64px}
+}
+@media(prefers-reduced-motion:reduce){.interest-music:hover img,.interest-dev:hover img{transform:none}}
+
+.interest-ending{display:block;margin-top:14px;color:var(--ink)}
+.interest-ending strong,strong.interest-ending{font-weight:700}
+
+/* Shared cast shadow for all personal-interest icons. */
+.interest-baseball img,.interest-dialog-icon{filter:drop-shadow(0 5px 5px rgba(54,48,36,.14))}
