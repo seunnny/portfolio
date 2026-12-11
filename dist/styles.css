@@ -170,3 +170,248 @@ p,.case-details li{text-align:left;text-indent:0;word-break:keep-all;overflow-wr
   .hero>.portrait-block{--hero-delay:.54s}
   .hero:focus-within .hero-cta{animation:none}
 }
+
+.dialog-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.project-facts { margin: 0; display: grid; gap: 12px; }
+.project-facts > div { display: grid; grid-template-columns: 3em minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.project-facts dt { color: var(--muted); font-size: 14px; }
+.project-facts dd { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+.project-facts .dialog-award { justify-self: start; }
+.project-facts .tags { margin: 0; }
+@media (max-width: 740px) {
+  .dialog-heading { grid-template-columns: 1fr; gap: 22px; }
+}
+
+/* Eodilog: show concise summaries; retain evidence inside disclosures. */
+.case-study-heading{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:32px}
+.dialog-body .case-study-heading h3{font-size:25px;letter-spacing:-.025em;margin:0}
+.case-study-heading h3 span{font-size:13px;font-weight:400;color:var(--muted);margin-left:12px}
+.project-story-eodilog .dialog-heading{border-bottom:0;padding-bottom:0}
+.project-story-eodilog .dialog-body>.story-overview{margin-top:40px;margin-bottom:0}
+.dialog-body>section.eodilog-work,.dialog-body>section.eodilog-problems{margin-top:80px}
+.project-story-eodilog .story-gallery-section{border-top:0;padding-top:0;margin-top:80px}
+.project-story-eodilog .story-gallery-heading{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:32px}
+.project-story-eodilog .story-gallery-heading h3{margin-bottom:0}
+.project-story-eodilog .reflection{border-top:0;padding-top:0;margin-top:64px}
+.eodilog-work-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.eodilog-work-media{margin:0;min-width:0}
+.eodilog-screen-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:22px 34px;background:#f8f8f4;border-radius:9px}
+.eodilog-screen-pair .screen-zoom img{max-height:275px;object-fit:contain}
+.eodilog-screen-pair .story-screen figcaption{display:none}
+.eodilog-work-media>figcaption{font-size:12px;color:var(--muted);margin-top:12px}
+.contribution-list{padding-left:18px;margin:0;color:var(--ink);font-size:15px;line-height:1.8}
+.contribution-list li+li{margin-top:18px}
+.contribution-list li::marker{color:var(--accent)}
+.eodilog-problem-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.eodilog-problem{min-width:0}
+.problem-number{display:block;font-size:11px;color:var(--accent);margin-bottom:10px}
+.eodilog-problem h4{font-size:17px;line-height:1.5;letter-spacing:-.035em;margin:0 0 10px}
+.problem-summary{display:block;font-size:13px;color:var(--muted);line-height:1.8}
+.problem-toggle{display:inline-flex;align-items:center;gap:12px;font-size:12px;color:var(--accent);margin-top:18px;min-height:32px}
+.eodilog-problem-detail{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:36px;padding:24px 0 30px;margin-top:16px;border:0}
+.case-narrative{display:grid;gap:18px;margin:12px 0 24px}
+.case-narrative dt,.eodilog-detail-label{font-size:12px;font-weight:600;color:var(--accent);margin-bottom:5px}
+.case-narrative dd{margin:0;color:var(--muted);font-size:14px;line-height:1.85;word-break:keep-all;overflow-wrap:anywhere}
+.eodilog-technical-notes{padding-left:18px;color:var(--muted);font-size:13px;line-height:1.85}
+.eodilog-technical-notes li+li{margin-top:8px}
+@media(max-width:740px){
+  .eodilog-work-layout{grid-template-columns:1fr;gap:24px}
+  .eodilog-screen-pair{padding:20px;max-width:440px;margin:auto}
+  .eodilog-problem-grid{grid-template-columns:1fr;gap:36px}
+  .eodilog-problem-detail{grid-template-columns:1fr;gap:22px}
+  .eodilog-problem-detail .story-case-media{width:min(100%,220px);margin:auto}
+}
+@media(max-width:640px){
+  .dialog-body .case-study-heading h3{font-size:21px}
+  .case-study-heading h3 span{display:block;margin:5px 0 0;font-size:12px}
+  .contribution-list{font-size:13px}
+  .contribution-list li+li{margin-top:12px}
+  .case-narrative dd{font-size:13px}
+  .dialog-body>section.eodilog-work,.dialog-body>section.eodilog-problems{margin-top:52px}
+  .project-story-eodilog .story-gallery-section{margin-top:52px}
+  .project-story-eodilog .dialog-body>.story-overview{margin-top:28px}
+}
+
+/* Case-study modal stays above the unchanged project summaries. */
+.project-facts .project-award-inline{display:flex;align-items:center;gap:7px}
+.project-award-inline .award-icon{width:16px;height:16px;color:var(--accent)}
+.problem-toggle{background:transparent;padding:0;min-height:44px}
+.problem-toggle:hover{text-decoration:underline;text-underline-offset:4px}
+.eodilog-problem .problem-summary{font-size:13px;line-height:1.8}
+.case-dialog{width:calc(100% - 48px);max-width:900px;max-height:86dvh;margin:auto;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);overscroll-behavior:contain}
+.case-dialog::backdrop{background:#22241e99;backdrop-filter:blur(4px)}
+.case-dialog-header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:start;gap:24px;background:var(--paper);border-bottom:1px solid var(--line);padding:22px 28px}
+.case-dialog-header .eyebrow{font-size:10px;color:var(--accent);margin-bottom:6px}
+.case-dialog-header h2{font-size:23px;letter-spacing:-.035em;line-height:1.5}
+.case-dialog-header button{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:44px;white-space:nowrap;font-size:12px;flex-shrink:0}
+.case-dialog-content{padding:24px 28px 30px}
+.case-dialog .eodilog-problem-detail{padding:0;margin:0;gap:28px;grid-template-columns:minmax(0,1fr) 180px}
+.case-dialog .eyebrow{font-size:10px;color:var(--accent)}
+.case-dialog .eodilog-detail-label{margin-top:24px}
+.case-dialog .story-case-media{align-self:start}
+.section-heading .display-section-title{font-size:clamp(48px,6.5vw,84px);line-height:1.1;letter-spacing:-.065em;font-weight:850}
+.section-heading .display-section-title>span{color:var(--selected)}
+@media(max-width:700px){
+  .section-heading .display-section-title{font-size:54px}
+  .case-dialog{width:calc(100% - 24px);max-height:90dvh}
+  .case-dialog-header{padding:16px;gap:12px}
+  .case-dialog-header h2{font-size:19px}
+  .case-dialog-content{padding:20px 18px}
+  .case-dialog .eodilog-problem-detail{grid-template-columns:1fr;gap:24px}
+  .case-dialog .story-case-media{width:min(100%,220px);margin:auto}
+}
+@media(max-width:360px){.section-heading .display-section-title{font-size:46px}}
+
+/* Keep emphasis selective: role, award, and the key decisions in case details. */
+.case-dialog .text-highlight{font-weight:600}
+.experience-content .section-lead{word-break:keep-all;overflow-wrap:break-word;margin:0 0 28px;font-size:24px;line-height:1.75;letter-spacing:-.035em;font-weight:650;color:var(--ink)}
+.experience-content .section-lead::before,.experience-content .section-lead::after{color:var(--selected);font-size:1.5em;line-height:0;vertical-align:-.12em;font-weight:850}
+.experience-content .section-lead::before{content:'“';margin-right:.12em}
+.experience-content .section-lead::after{content:'”';margin-left:.12em}
+@media(max-width:640px){
+  .experience-content .section-lead{font-size:20px;line-height:1.8;margin-bottom:24px}
+  #experience-title.display-section-title{font-size:clamp(32px,8.6vw,54px)}
+}
+
+/* Contact and its footer form a final screen; long content can grow naturally. */
+#contact{
+  min-height:calc(100svh - 80px);
+  display:flex;
+  flex-direction:column;
+  padding-top:clamp(48px,7svh,88px);
+  padding-bottom:0;
+}
+#contact .contact-layout{flex:1;width:100%}
+#contact>.footer{flex-shrink:0;width:100%;margin-top:48px;align-items:center}
+@media(max-width:640px){
+  #contact{min-height:calc(100svh - 68px);padding-top:40px}
+  #contact>.footer{margin-top:36px;align-items:flex-start}
+}
+
+/* History and awards share the same date/title rhythm. */
+.about-columns{align-items:start}
+.about-columns>div>h3:first-child{margin:0 0 24px;line-height:1.4}
+.about-columns .award-row{align-items:start}
+.about-columns .award-row p{font-size:12px;line-height:1.8;margin:0;color:var(--muted)}
+.about-columns .award-row h4{font-size:16px;line-height:1.4;margin:6px 0 0}
+.about-columns .award-row>.award-icon{margin-top:27.6px}
+
+/* Experience reads top to bottom: company, statement, three concise work rows. */
+.experience-layout{display:block;padding:38px}
+.experience-meta{position:static;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:baseline}
+.experience-meta .experience-company h3{margin:0;font-size:24px}
+.experience-company>p{font-size:14px;color:var(--muted);margin-top:6px}
+.experience-meta>.date{grid-column:2;grid-row:1;margin:0;font-size:13px}
+.experience-meta>.program-note{grid-column:1/-1;margin:0;font-size:11px}
+.experience-meta>.tags{grid-column:1/-1;margin-top:10px}
+.experience-content{margin-top:32px}
+.experience-content .section-lead{max-width:42ch;margin-bottom:36px}
+.experience-row{display:grid;grid-template-columns:minmax(160px,.65fr) minmax(0,2fr);gap:36px;padding:30px 0;border-top:1px solid var(--line)}
+.experience-row-title h3{font-size:18px;line-height:1.5;letter-spacing:-.035em}
+.experience-row-title .problem-number{margin-bottom:8px}
+.experience-row-copy>p{font-size:14px;line-height:1.85;color:var(--muted)}
+.experience-row-copy .experience-outcome{margin-top:10px;color:var(--ink);font-size:13px}
+.experience-row-copy .problem-toggle{margin-top:12px}
+.experience-extra{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:18px}
+.experience-extra>p{font-size:12px;color:var(--muted)}
+.experience-extra .problem-toggle{margin:0;flex-shrink:0}
+.experience-modal-copy{max-width:70ch}
+.experience-modal-copy>p{font-size:14px;color:var(--muted);line-height:1.9}
+.experience-modal-copy .case-skills{font-size:11px;color:var(--accent);margin:0 0 16px}
+.experience-modal-copy .experience-modal-result{color:var(--ink);margin-top:18px}
+.experience-modal-copy h3{font-size:16px;margin:28px 0 12px}
+@media(max-width:640px){
+  .experience-layout{padding:24px 20px}
+  .experience-meta{grid-template-columns:1fr;gap:8px}
+  .experience-meta .experience-company h3{font-size:22px}
+  .experience-meta>.date{grid-column:1;grid-row:auto;font-size:12px}
+  .experience-content{margin-top:28px}
+  .experience-row{grid-template-columns:1fr;gap:16px;padding:26px 0}
+  .experience-row-copy>p{font-size:13px}
+  .experience-row-copy .experience-outcome{font-size:12px}
+  .experience-extra{align-items:start;flex-direction:column;gap:8px}
+}
+
+/* FIT uses the same summary structure while retaining its pipeline evidence. */
+.project-story-fit .dialog-heading{border-bottom:0;padding-bottom:0}
+.project-story-fit .dialog-body>.story-overview{margin-top:40px;margin-bottom:0}
+.project-story-fit .story-gallery-section{border-top:0;padding-top:0;margin-top:80px}
+.project-story-fit .story-gallery-heading{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:32px}
+.project-story-fit .story-gallery-heading h3{margin-bottom:0}
+.project-story-fit .contribution-list{font-size:14px}
+.fit-work-media{min-width:0;background:#f8f8f4;padding:18px;border-radius:9px}
+.fit-case-detail>p,.fit-case-detail .fit-frontend-example>p{font-size:14px;line-height:1.9;color:var(--muted)}
+.fit-case-detail>.case-skills{font-size:11px;color:var(--accent);margin:0 0 14px}
+.fit-case-detail>.case-result{color:var(--ink);margin:18px 0 24px}
+.fit-case-detail>h3{font-size:17px;margin:28px 0 12px}
+.fit-case-detail .fit-pipeline{margin:24px 0}
+@media(max-width:640px){
+  .project-story-fit .dialog-body>.story-overview{margin-top:28px}
+  .project-story-fit .story-gallery-section{margin-top:52px}
+  .project-story-fit .contribution-list{font-size:13px}
+  .fit-case-detail>p,.fit-case-detail .fit-frontend-example>p{font-size:13px}
+  .fit-work-media{padding:12px}
+}
+
+/* SAFY shares the summary layout and keeps citizen/admin comparisons in detail. */
+.project-story-safy .dialog-heading{border-bottom:0;padding-bottom:0}
+.project-story-safy .dialog-body>.story-overview{margin-top:40px;margin-bottom:0}
+.project-story-safy .story-gallery-section{border-top:0;padding-top:0;margin-top:80px}
+.project-story-safy .story-gallery-heading{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:32px}
+.project-story-safy .story-gallery-heading h3{margin-bottom:0}
+.project-story-safy .reflection{border-top:0;padding-top:0;margin-top:64px}
+.case-dialog .fit-case-detail>.story-case-media{width:min(100%,220px);margin:24px auto}
+.case-dialog .fit-case-detail>.fit-case-media{margin-top:24px}
+@media(max-width:640px){
+  .project-story-safy .dialog-body>.story-overview{margin-top:28px}
+  .project-story-safy .story-gallery-section{margin-top:52px}
+}
+
+/* SQLP keeps external analysis and frontend ownership distinct. */
+.project-story-sqlp .dialog-heading{border-bottom:0;padding-bottom:0}
+.project-story-sqlp .dialog-body>.story-overview{margin-top:40px;margin-bottom:0}
+.project-story-sqlp .story-gallery-section{border-top:0;padding-top:0;margin-top:80px}
+.project-story-sqlp .story-gallery-heading{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:32px}
+.project-story-sqlp .story-gallery-heading h3{margin-bottom:0}
+.project-story-sqlp .reflection{border-top:0;padding-top:0;margin-top:64px}
+.dialog-body .project-scope-note{font-size:12px;line-height:1.9;color:var(--muted);margin-top:24px}
+@media(max-width:640px){
+  .project-story-sqlp .dialog-body>.story-overview{margin-top:28px}
+  .project-story-sqlp .story-gallery-section{margin-top:52px}
+  .dialog-body .project-scope-note{font-size:11px;margin-top:18px}
+}
+
+/* Galsu keeps route and accessibility evidence with its case details. */
+.project-story-galsu .dialog-heading{border-bottom:0;padding-bottom:0}
+.project-story-galsu .dialog-body>.story-overview{margin-top:40px;margin-bottom:0}
+.project-story-galsu .story-gallery-section{border-top:0;padding-top:0;margin-top:80px}
+.project-story-galsu .story-gallery-heading{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:32px}
+.project-story-galsu .story-gallery-heading h3{margin-bottom:0}
+.project-story-galsu .reflection{border-top:0;padding-top:0;margin-top:64px}
+.project-story-galsu .contribution-list{font-size:14px}
+@media(max-width:640px){
+  .project-story-galsu .dialog-body>.story-overview{margin-top:28px}
+  .project-story-galsu .story-gallery-section{margin-top:52px}
+  .project-story-galsu .contribution-list{font-size:13px}
+}
+
+.project-story-galsu .contribution-list li{word-break:keep-all;overflow-wrap:anywhere}
+
+/* Shared project polish: one type scale, consistent rhythm and quiet emphasis. */
+.project-panel.project-story .contribution-list{font-size:14px;line-height:1.85}
+.project-panel.project-story .contribution-list li{word-break:keep-all;overflow-wrap:anywhere}
+.project-panel.project-story .case-study-heading h3{font-size:25px;line-height:1.4}
+.project-panel.project-story .eodilog-problem{display:flex;flex-direction:column;align-items:flex-start}
+.project-panel.project-story .problem-summary{margin-bottom:14px;word-break:keep-all;overflow-wrap:anywhere}
+.project-panel.project-story .eodilog-problem>.problem-toggle{margin-top:auto}
+.case-dialog{scrollbar-gutter:stable}
+.case-dialog .case-result{background:none;border:0;border-left:3px solid var(--lemon);padding:0 0 0 14px;margin:18px 0 24px;font-size:14px;line-height:1.85}
+.case-dialog .case-narrative>div:last-child{border-left:3px solid var(--lemon);padding-left:14px}
+.case-dialog .fit-case-detail>h3,.case-dialog .eodilog-detail-label{font-size:16px;line-height:1.5;margin:28px 0 12px;font-weight:600;color:var(--ink)}
+.case-dialog .eodilog-technical-notes li{word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:640px){
+  .project-panel.project-story .contribution-list{font-size:13px;line-height:1.85}
+  .project-panel.project-story .case-study-heading h3{font-size:21px}
+  .case-dialog .case-result{font-size:13px}
+  .case-dialog .eodilog-technical-notes{font-size:13px}
+}
