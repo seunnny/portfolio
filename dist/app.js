@@ -1,5 +1,24 @@
 (() => {
   'use strict';
+  const headline = document.getElementById('hero-title');
+  if (headline && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const lines = [...headline.querySelectorAll('span')];
+    headline.setAttribute('aria-label', lines.map(line => line.textContent).join(' '));
+    let delay = 120;
+    for (const line of lines) {
+      line.setAttribute('aria-hidden', 'true');
+      const letters = Array.from(line.textContent, char => {
+        const letter = document.createElement('i');
+        letter.textContent = char;
+        letter.style.animationDelay = delay + 'ms';
+        delay += 65;
+        return letter;
+      });
+      line.replaceChildren(...letters);
+      line.classList.add('typing');
+      delay += 125;
+    }
+  }
   const { experience } = window.PORTFOLIO;
   const projectOrder = ['eodilog', 'fit', 'safy', 'sqlp', 'galsu'];
   const projects = [...window.PORTFOLIO.projects].sort((a, b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id));
@@ -25,14 +44,23 @@
   const awardIcon = '<svg class="award-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0V3Z"/><path d="M7 5H4v3a4 4 0 0 0 4 4M17 5h3v3a4 4 0 0 1-4 4M12 15v4m-4 2h8m-9 0h10"/></svg>';
   const projectList = document.querySelector('#project-list');
   projectList.innerHTML = projects.map((project, index) => `<button type="button" class="folder-tab" role="tab" id="tab-${project.id}" data-project="${project.id}" aria-selected="false" aria-controls="project-panel" tabindex="-1"><span class="tab-number">0${index + 1}</span><span>${escape(project.name)}</span></button>`).join('');
+  const highlightWork = text => highlight(text, [
+    '사전·사후 응답자를 매칭', 'COUNTIF로 중복 여부', 'SPSS에서 병합',
+    '대응표본 t검정', '실제 p값과 다른 해석을 수정', 'Split File을 해제',
+    '키워드 빈도·공출현 관계', 'WordCloud', 'NetworkX', '뉴스레터 콘텐츠로 정리'
+  ]);
   const overview = window.PORTFOLIO.experienceOverview;
   const disclosure = (title, items) => `<details class="case-details"><summary><span>상세 내용 보기 · ${escape(title)}</span><span class="expand" aria-hidden="true"></span></summary><ul>${items.map((item) => `<li>${escape(item)}</li>`).join('')}</ul></details>`;
   document.querySelector('.experience-meta .tags').innerHTML = overview.tools.map((tool) => `<span>${escape(tool)}</span>`).join('');
   document.querySelector('.experience-content .section-lead').textContent = overview.intro;
   document.querySelector('#experience-list').innerHTML = experience.map((item, index) => `<article class="experience-row">
     <div class="experience-row-title"><span class="problem-number">0${index + 1}</span><h3>${escape(item.shortTitle)}</h3></div>
-    <div class="experience-row-copy"><p>${escape(item.summary)}</p><p class="experience-outcome">${highlightResult(item.result)}</p><button type="button" class="problem-toggle" data-experience="${index}" aria-haspopup="dialog" aria-label="${escape(item.shortTitle)} 업무 자세히 보기">업무 자세히 보기<span class="expand" aria-hidden="true"></span></button></div>
-  </article>`).join('') + `<div class="experience-extra"><p>${escape(overview.extraTitle)}</p><button type="button" class="problem-toggle" data-experience="extra" aria-haspopup="dialog">추가 업무 보기<span class="expand" aria-hidden="true"></span></button></div>`;
+    <div class="experience-row-copy"><p>${escape(item.summary)}</p><p class="experience-outcome">${highlightResult(item.result)}</p></div>
+    <button type="button" class="problem-toggle" data-experience="${index}" aria-haspopup="dialog" aria-label="${escape(item.shortTitle)} 업무 자세히 보기">업무 자세히 보기<span class="expand" aria-hidden="true"></span></button>
+  </article>`).join('') + `<article class="experience-row">
+    <div class="experience-row-title"><span class="problem-number" aria-hidden="true">＋</span><h3>함께 맡은 일</h3></div>
+    <div class="experience-row-copy"><p>문항별 통계표를 만들고 자유서술 의견을 분류했습니다.</p><p class="experience-outcome">${highlightResult('보고서 검수 · 통계값과 사례 수, 본문 대조')}</p></div>
+    <button type="button" class="problem-toggle" data-experience="extra" aria-haspopup="dialog" aria-label="함께 맡은 일 업무 자세히 보기">업무 자세히 보기<span class="expand" aria-hidden="true"></span></button></article>`;
 
   const dialog = document.querySelector('#project-panel');
   const dialogContent = document.querySelector('#dialog-content');
@@ -40,17 +68,18 @@
   const screenNames = ['지도 홈', '장소 추출', '사진 정리', '공동 경비', '여행 기록', '사진 장소 연결'];
   const hasStory = (project) => ['eodilog', 'fit', 'safy', 'sqlp', 'galsu'].includes(project.id);
   const screenName = (project, index) => project.images[index].title || screenNames[index];
-  const screenCaption = (project, index) => screenName(project, index) + (project.images[index].examplePhotos ? ' · 예시 사진' : '');
+  const phoneClass = (project, img) =>
+    ['eodilog', 'safy'].includes(project.id) && img.height > img.width ? ' phone-frame' + (img.cafePreview ? ' cafe-preview' : '') : '';
   const screenFigure = (project, index) => {
     const img = project.images[index];
-    return `<figure class="story-screen"><button class="screen-zoom" data-screen="${index}" aria-label="${escape(screenName(project, index))} 화면 크게 보기"><img src="${img.src}" alt="${escape(img.alt)}" width="${img.width}" height="${img.height}" loading="lazy"><span class="zoom-label" aria-hidden="true">크게 보기 ↗</span></button><figcaption><strong>${escape(screenCaption(project, index))}</strong></figcaption></figure>`;
+    return `<figure class="story-screen"><button class="screen-zoom${phoneClass(project, img)}" data-screen="${index}" aria-label="${escape(screenName(project, index))} 화면 크게 보기"><img src="${img.src}" alt="${escape(img.alt)}" width="${img.width}" height="${img.height}" loading="lazy"><span class="zoom-label" aria-hidden="true">크게 보기 ↗</span></button><figcaption><strong>${escape(screenName(project, index))}</strong></figcaption></figure>`;
   };
-  const fitIntro = (project) => `<section class="story-overview fit-overview"><div class="story-overview-heading"><p class="eyebrow">FROM COMPANY TO CAREER</p><h3>기업을 이해하고,<br>나의 지원을 준비하기</h3><p>공시 기반 기업 분석부터 AI 자기소개서 검토와 모의 면접까지.</p></div>${screenFigure(project, 0)}<ol class="fit-service-steps"><li><span>01</span>기업 분석</li><li><span>02</span>자기소개서 검토</li><li><span>03</span>모의 면접</li></ol></section>`;
-  const galsuIntro = (project) => `<section class="story-overview fit-overview"><div class="story-overview-heading"><p class="eyebrow">A ROUTE FOR EVERYONE</p><h3>가고 싶은 곳까지,<br>나에게 맞는 길로</h3><p>이동 조건을 고르고, 장소와 동선을 함께 살펴봅니다.</p></div>${screenFigure(project, 0)}</section>`;
+  const fitIntro = (project) => `<section class="story-overview fit-overview"><div class="story-overview-heading"><h3>기업을 읽고, 나만의 답변을 준비하세요</h3></div>${screenFigure(project, 0)}</section>`;
+  const galsuIntro = (project) => `<section class="story-overview fit-overview"><div class="story-overview-heading"><h3>대전 여행, 휠체어로도 갈 수 있을까?<br>출발 전에 3D로 길을 살펴보세요</h3></div>${screenFigure(project, 0)}</section>`;
   const galsuCaseMedia = (project, index) => `<div class="fit-case-media">${(index === 0 ? [1, 2] : index === 1 ? [3] : [4]).map(i => screenFigure(project, i)).join('')}</div>`;
-  const sqlpIntro = (project) => `<section class="story-overview fit-overview"><div class="story-overview-heading"><p class="eyebrow">UNDERSTAND, REVIEW, GROW</p><h3>풀이를 넘어 이해로,<br>이해에서 다음 복습으로</h3><p>외부 AI의 풀이 분석을 학습 기록으로 등록하고,<br>정답 여부와 이해도를 바탕으로 복습할 내용을 찾습니다.</p></div>${screenFigure(project, 0)}</section>`;
+  const sqlpIntro = (project) => `<section class="story-overview fit-overview"><div class="story-overview-heading"><h3>맞힌 SQL 문제도 설명이 막힌다면?<br>내 풀이에서 복습할 개념을 찾아보세요</h3></div>${screenFigure(project, 0)}</section>`;
   const sqlpCaseMedia = (project, index) => `<div class="fit-case-media">${(index === 0 ? [1] : index === 1 ? [2, 3] : [4]).map(i => screenFigure(project, i)).join('')}</div>`;
-  const safyIntro = (project) => `<section class="story-overview"><div class="story-overview-heading"><p class="eyebrow">SAFE AREA FOR YOU</p><h3>시민의 제보에서,<br>관리자의 대응까지</h3><p>시민은 지도에서 혼잡·위험 상황을 확인하고 제보하며,<br>관리자는 제보 처리와 지역 모니터링을 이어갑니다.</p></div><div class="safy-pair">${[0, 1].map(i => screenFigure(project, i)).join('')}</div></section>`;
+  const safyIntro = (project) => `<section class="story-overview"><div class="story-overview-heading"><h3>시민의 제보부터 관리자의 대응까지, 더 신속하게</h3></div><div class="safy-pair">${[0, 1].map(i => screenFigure(project, i)).join('')}</div></section>`;
   const safyCaseMedia = (project, index) => index === 0
     ? `<div class="story-case-media">${screenFigure(project, 2)}</div>`
     : index === 1
@@ -61,13 +90,13 @@
     return `<div class="fit-case-media">${screenFigure(project, index === 1 ? 2 : 1)}</div>`;
   };
   const fitFrontend = (project) => `<section class="frontend-contribution fit-frontend"><p class="eyebrow">FRONTEND CONTRIBUTION</p><h3>${escape(project.frontend.title)}</h3><p>${escape(project.frontend.body)}</p><div class="fit-frontend-examples">${project.frontend.items.map((item, i) => `<div class="fit-frontend-example"><p>${escape(item)}</p>${screenFigure(project, [3, 4, 5][i])}</div>`).join('')}</div></section>`;
-  const storyIntro = (project) => `<section class="story-overview"><div class="story-overview-heading"><p class="eyebrow">A JOURNEY TOGETHER</p><h3>함께 준비하고,<br>하나의 여행으로 기록하기</h3><p>장소를 모으고, 사진을 정리하고,<br>함께한 여행을 기록으로 남깁니다.</p></div><div class="story-preview">${[0, 2, 4].map((i) => screenFigure(project, i)).join('')}</div></section>`;
-  const screenGallery = (project) => `<div class="phone-carousel ${project.images.some(img => img.width > img.height) ? 'has-landscape' : ''} ${project.images.some(img => img.height >= img.width) ? 'has-portrait' : ''}" role="region" aria-roledescription="슬라이드 갤러리" aria-label="${escape(project.name)} 서비스 화면"><div class="phone-carousel-stage">${project.images.map((img, index) => `<div class="carousel-slide ${img.width > img.height ? 'is-landscape' : ''}" style="--image-ratio:${img.width} / ${img.height}" data-slide="${index}" aria-hidden="true"><button type="button" class="carousel-screen" tabindex="-1" aria-label="${escape(screenName(project, index))} 화면 크게 보기"><img src="${img.src}" alt="${escape(img.alt)}" width="${img.width}" height="${img.height}" loading="lazy"><span class="carousel-zoom-hint" aria-hidden="true">크게 보기 ↗</span></button></div>`).join('')}<button type="button" class="carousel-arrow carousel-prev" data-carousel-step="-1" aria-label="이전 서비스 화면">←</button><button type="button" class="carousel-arrow carousel-next" data-carousel-step="1" aria-label="다음 서비스 화면">→</button></div><p class="carousel-caption" aria-live="polite" aria-atomic="true"><strong data-carousel-name></strong><span data-carousel-position></span></p></div>`;
-  const storyGallery = (project) => `<section class="story-gallery-section"><div class="story-gallery-heading"><h3>SCREENS</h3><span>${project.images.length} SCREENS</span></div>${screenGallery(project)}</section>`;
+  const storyIntro = (project) => `<section class="story-overview"><div class="story-overview-heading"><h3>여행 준비부터 사진과 경비 정리까지, 한 번에</h3></div><div class="story-preview">${[0, 2, 4].map((i) => screenFigure(project, i)).join('')}</div></section>`;
+  const screenGallery = (project) => `<div class="phone-carousel ${project.images.some(img => img.width > img.height) ? 'has-landscape' : ''} ${project.images.some(img => img.height >= img.width) ? 'has-portrait' : ''}" role="region" aria-roledescription="슬라이드 갤러리" aria-label="${escape(project.name)} 서비스 화면"><div class="phone-carousel-stage">${project.images.map((img, index) => `<div class="carousel-slide ${img.width > img.height ? 'is-landscape' : ''}" style="--image-ratio:${img.width} / ${img.height}" data-slide="${index}" aria-hidden="true"><button type="button" class="carousel-screen${phoneClass(project, img)}" tabindex="-1" aria-label="${escape(screenName(project, index))} 화면 크게 보기"><img src="${img.src}" alt="${escape(img.alt)}" width="${img.width}" height="${img.height}" loading="lazy"><span class="carousel-zoom-hint" aria-hidden="true">크게 보기 ↗</span></button></div>`).join('')}<button type="button" class="carousel-arrow carousel-prev" data-carousel-step="-1" aria-label="이전 서비스 화면">←</button><button type="button" class="carousel-arrow carousel-next" data-carousel-step="1" aria-label="다음 서비스 화면">→</button></div><p class="carousel-caption" aria-live="polite" aria-atomic="true"><strong data-carousel-name></strong><span data-carousel-position></span></p></div>`;
+  const storyGallery = (project) => `<section class="story-gallery-section"><div class="story-gallery-heading case-study-heading"><h3>주요 화면<span lang="en">Screens</span></h3><span>총 ${project.images.length}장</span></div>${screenGallery(project)}</section>`;
   const imageViewer = document.createElement('dialog');
   imageViewer.className = 'image-viewer';
   imageViewer.setAttribute('aria-label', '서비스 화면 확대 보기');
-  imageViewer.innerHTML = '<div class="image-viewer-toolbar"><span id="image-position" aria-live="polite"></span><button type="button" data-image-close aria-label="확대 화면 닫기">닫기 ×</button></div><figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure><div class="image-viewer-nav"><button type="button" data-image-prev aria-label="이전 이미지">← 이전</button><button type="button" data-image-next aria-label="다음 이미지">다음 →</button></div>';
+  imageViewer.innerHTML = '<div class="image-viewer-toolbar"><span id="image-position" aria-live="polite"></span><button type="button" data-image-close aria-label="확대 화면 닫기">닫기 ×</button></div><figure><div class="viewer-screen"><img id="image-full" alt=""></div><figcaption id="image-caption"></figcaption></figure><div class="image-viewer-nav"><button type="button" data-image-prev aria-label="이전 이미지">← 이전</button><button type="button" data-image-next aria-label="다음 이미지">다음 →</button></div>';
   document.body.append(imageViewer);
   let activeProject, activeImage = 0, imageTrigger;
   let galleryIndex = 0;
@@ -89,7 +118,7 @@
       if (current) button.dataset.screen = String(i);
       else button.removeAttribute('data-screen');
     });
-    gallery.querySelector('[data-carousel-name]').textContent = screenCaption(activeProject, galleryIndex);
+    gallery.querySelector('[data-carousel-name]').textContent = screenName(activeProject, galleryIndex);
     gallery.querySelector('[data-carousel-position]').textContent = `${galleryIndex + 1} / ${count}`;
   };
   dialogContent.addEventListener('click', (event) => {
@@ -108,9 +137,10 @@
   const showImage = (index) => {
     activeImage = (index + activeProject.images.length) % activeProject.images.length;
     const img = activeProject.images[activeImage];
+    imageViewer.querySelector('.viewer-screen').classList.toggle('cafe-preview', !!img.cafePreview);
     imageViewer.querySelector('#image-full').src = img.src;
     imageViewer.querySelector('#image-full').alt = img.alt;
-    imageViewer.querySelector('#image-caption').textContent = screenCaption(activeProject, activeImage);
+    imageViewer.querySelector('#image-caption').textContent = screenName(activeProject, activeImage);
     imageViewer.classList.toggle('image-viewer-wide', img.width > img.height);
     imageViewer.querySelector('#image-position').textContent = `${activeProject.name} · ${activeImage + 1} / ${activeProject.images.length}`;
     imageViewer.scrollTop = 0;
@@ -141,7 +171,7 @@
   const caseDialog = document.createElement('dialog');
   caseDialog.className = 'case-dialog';
   caseDialog.setAttribute('aria-labelledby', 'case-dialog-title');
-  caseDialog.innerHTML = '<header class="case-dialog-header"><div><p class="eyebrow">어디로그 · PROBLEM SOLVING</p><h2 id="case-dialog-title"></h2></div><button type="button" data-case-close aria-label="해결 과정 닫기">닫기 ×</button></header><div class="case-dialog-content"></div>';
+  caseDialog.innerHTML = '<header class="case-dialog-header"><div><p class="eyebrow">어디로그 · 문제 해결</p><h2 id="case-dialog-title"></h2></div><button type="button" data-case-close aria-label="해결 과정 닫기">닫기 ×</button></header><div class="case-dialog-content"></div>';
   document.body.append(caseDialog);
   let caseTrigger;
   const fitCaseDetail = (project, section, index) => `<div class="fit-case-detail">
@@ -160,7 +190,7 @@
     const index = Number(trigger.dataset.case);
     const section = activeProject.sections[index];
     caseTrigger = trigger;
-    caseDialog.querySelector('.case-dialog-header .eyebrow').textContent = `${activeProject.name} · PROBLEM SOLVING`;
+    caseDialog.querySelector('.case-dialog-header .eyebrow').textContent = `${activeProject.name} · 문제 해결`;
     caseDialog.querySelector('[data-case-close]').setAttribute('aria-label', '해결 과정 닫기');
     caseDialog.querySelector('#case-dialog-title').textContent = section.shortTitle;
     caseDialog.querySelector('.case-dialog-content').innerHTML = caseDetail(activeProject, section, index);
@@ -176,11 +206,11 @@
     const item = extra ? null : experience[Number(trigger.dataset.experience)];
     caseTrigger = trigger;
     caseDialog.querySelector('.case-dialog-header .eyebrow').textContent = '와이즈인컴퍼니 · EXPERIENCE';
-    caseDialog.querySelector('#case-dialog-title').textContent = extra ? '추가 담당 업무' : item.shortTitle;
+    caseDialog.querySelector('#case-dialog-title').textContent = extra ? '함께 맡은 일' : item.shortTitle;
     caseDialog.querySelector('[data-case-close]').setAttribute('aria-label', '업무 상세 닫기');
     caseDialog.querySelector('.case-dialog-content').innerHTML = extra
       ? `<div class="experience-modal-copy"><p>${escape(overview.extraTitle)}</p><ul class="eodilog-technical-notes">${overview.extraDetails.map(detail => `<li>${escape(detail)}</li>`).join('')}</ul></div>`
-      : `<div class="experience-modal-copy"><p class="case-skills">${escape(item.skills)}</p><p>${escape(item.body)}</p><p class="experience-modal-result">${highlightResult(item.result)}</p><h3>${escape(item.detailTitle)}</h3><ul class="eodilog-technical-notes">${item.details.map(detail => `<li>${escape(detail)}</li>`).join('')}</ul></div>`;
+      : `<div class="experience-modal-copy"><p class="case-skills">${escape(item.skills)}</p><p>${highlightWork(item.body)}</p><p class="experience-modal-result">${highlightResult(item.result)}</p><h3>${escape(item.detailTitle)}</h3><ul class="eodilog-technical-notes">${item.details.map(detail => `<li>${highlightWork(detail)}</li>`).join('')}</ul></div>`;
     caseDialog.showModal();
     caseDialog.scrollTop = 0;
     document.body.classList.add('dialog-open');
@@ -209,17 +239,33 @@
     caseTrigger?.focus({ preventScroll: true });
   });
   caseDialog.addEventListener('click', openScreen);
+  const workMedia = project => {
+    if (project.id === 'safy') return `<div class="fit-work-media safy-work-screens">
+      ${screenFigure(project, 2)}
+      ${screenFigure(project, 4)}
+    </div>`;
+    if (project.id === 'eodilog') return `<figure class="eodilog-work-media">
+      <div class="eodilog-screen-pair">${[2, 4].map(index => screenFigure(project, index)).join('')}</div>
+      <figcaption>여행 사진 정리부터 경비·기록까지</figcaption>
+    </figure>`;
+    return `<div class="fit-work-media">${screenFigure(project, project.workImage ?? 1)}</div>`;
+  };
   const projectCaseStudy = (project) => `
     ${project.id === 'fit' ? fitIntro(project) : project.id === 'safy' ? safyIntro(project) : project.id === 'sqlp' ? sqlpIntro(project) : project.id === 'galsu' ? galsuIntro(project) : storyIntro(project)}
     <section class="eodilog-work" aria-labelledby="${project.id}-work-title">
-      <header class="case-study-heading"><h3 id="${project.id}-work-title">WHAT I DID <span>담당 업무</span></h3></header>
-      <div class="eodilog-work-layout">
-        ${['fit', 'safy', 'sqlp', 'galsu'].includes(project.id) ? `<div class="fit-work-media">${screenFigure(project, project.workImage ?? (project.id === 'safy' ? 4 : 1))}</div>` : `<figure class="eodilog-work-media"><div class="eodilog-screen-pair">${[2, 4].map(index => screenFigure(project, index)).join('')}</div><figcaption>여행 사진 정리부터 경비·기록까지</figcaption></figure>`}
-        <div class="eodilog-work-copy"><ul class="contribution-list">${project.contributionItems.map(item => `<li>${escape(item)}</li>`).join('')}</ul>${project.scopeNote ? `<p class="project-scope-note">${escape(project.scopeNote)}</p>` : ''}${project.id === 'fit' ? '<button type="button" class="problem-toggle" data-frontend aria-haspopup="dialog">화면 구현 자세히 보기<span class="expand" aria-hidden="true"></span></button>' : ''}</div>
+      <header class="case-study-heading"><h3 id="${project.id}-work-title">담당 업무<span lang="en">What I did</span></h3></header>
+      <div class="eodilog-work-layout${project.id === 'safy' ? ' safy-work' : ''}">
+        ${workMedia(project)}
+        <div class="eodilog-work-copy">
+          <dl class="work-roles">
+            ${project.workGroups.map(group => `<div><dt>${escape(group.title)}</dt><dd>${escape(group.body)}</dd></div>`).join('')}
+          </dl>
+          ${project.scopeNote ? `<p class="project-scope-note">${escape(project.scopeNote)}</p>` : ''}${project.id === 'fit' ? '<button type="button" class="problem-toggle" data-frontend aria-haspopup="dialog">화면 구현 자세히 보기<span class="expand" aria-hidden="true"></span></button>' : ''}
+        </div>
       </div>
     </section>
     <section class="eodilog-problems" aria-labelledby="${project.id}-problems-title">
-      <header class="case-study-heading"><h3 id="${project.id}-problems-title">PROBLEM SOLVING <span>문제 해결</span></h3></header>
+      <header class="case-study-heading"><h3 id="${project.id}-problems-title">문제 해결<span lang="en">Problem solving</span></h3></header>
       <div class="eodilog-problem-grid">${project.sections.map((section, index) => `<article class="eodilog-problem">
         <span class="problem-number">0${index + 1}</span><h4>${escape(section.shortTitle)}</h4><p class="problem-summary">${escape(section.summary)}</p>
         <button type="button" class="problem-toggle" data-case="${index}" aria-haspopup="dialog" aria-label="${escape(section.shortTitle)} 해결 과정 보기">해결 과정 보기<span class="expand" aria-hidden="true"></span></button>
@@ -242,9 +288,10 @@
         tab.tabIndex = selected ? 0 : -1;
       });
       dialog.setAttribute('aria-labelledby', button.id);
-      dialogContent.innerHTML = `<div class="dialog-heading"><div class="project-summary"><p class="eyebrow">${escape(project.category)}</p><div class="project-title-line"><h2 id="dialog-title">${escape(project.name)}</h2>${project.fullName ? `<p class="project-full-name">${escape(project.fullName)}</p>` : ''}</div><p class="dialog-subtitle">${escape(project.title)}</p></div>
+      dialogContent.innerHTML = `<div class="dialog-heading"><div class="project-summary"><p class="eyebrow">${escape(project.category)}</p><div class="project-title-line"><h2 id="dialog-title">${escape(project.name)}</h2>${project.fullName ? `<p class="project-full-name">${escape(project.fullName).replace(/\b[A-Z]/g, '<strong>$&</strong>')}</p>` : ''}</div><p class="dialog-subtitle">${escape(project.title)}</p></div>
         <dl class="project-facts">
-          <div><dt>${escape(project.periodLabel || '기간')}</dt><dd>${escape(project.period)}</dd></div>
+          <div><dt>기간</dt><dd>${escape(project.period)}</dd></div>
+          ${project.division ? `<div><dt>부문</dt><dd>${escape(project.division)}</dd></div>` : ''}
           <div><dt>팀</dt><dd>${escape(project.team)}</dd></div>
           <div><dt>역할</dt><dd>${highlight(project.role, [project.role])}</dd></div>
           ${project.award ? `<div><dt>수상</dt><dd class="${['eodilog', 'safy'].includes(project.id) ? 'project-award-inline' : 'dialog-award'}">${awardIcon}<span>${['eodilog', 'safy'].includes(project.id) ? highlight(project.award, [project.award]) : escape(project.award)}</span></dd></div>` : ''}
@@ -257,7 +304,7 @@
 `}
       ${project.id === 'fit' ? '' : project.frontend ? `<section class="frontend-contribution"><p class="eyebrow">FRONTEND CONTRIBUTION</p><h3>${escape(project.frontend.title)}</h3><p>${escape(project.frontend.body)}</p><ul>${project.frontend.items.map((item) => `<li>${escape(item)}</li>`).join('')}</ul></section>` : ''}
       ${hasStory(project) ? storyGallery(project) : `<section><h3>서비스 화면</h3><div class="detail-gallery">${project.images.map((img) => `<figure><img src="${img.src}" alt="${escape(img.alt)}" loading="lazy"><figcaption>${escape(img.caption)}</figcaption></figure>`).join('')}</div></section>`}
-      ${project.reflection ? `<section class="reflection"><p class="reflection-label">회고 · RETROSPECTIVE</p><h3>${escape(project.reflectionTitle || '돌아보며')}</h3><p>${escape(project.reflection).replace(/\n/g, '<br>')}</p></section>` : ''}</div>`;
+      ${project.reflection ? `<section class="reflection"><header class="case-study-heading"><h3>회고<span lang="en">Reflection</span></h3></header><h4>${escape(project.reflectionTitle || '돌아보며')}</h4><p>${escape(project.reflection).replace(/\n/g, '<br>')}</p></section>` : ''}</div>`;
       updateGallery(0);
   };
   projectButtons.forEach((button, index) => {
@@ -276,37 +323,47 @@
     });
   });
   selectProject(projectButtons[0]);
-  // Only the opening gesture advances to projects; long case studies scroll normally.
-  const projectsSection = document.querySelector('#projects');
-  let entryScrollUntil = 0;
-  let entryWheelDelta = 0;
-  let entryWheelTime = 0;
-  const entryEligible = () => window.scrollY < 80 && !document.querySelector('dialog[open]');
-  const enterProjects = () => {
-    const heading = projectsSection.querySelector('.section-heading');
-    const headerHeight = document.querySelector('.site-header').getBoundingClientRect().height;
-    entryScrollUntil = performance.now() + 1000;
-    window.scrollTo({ top: heading.getBoundingClientRect().top + window.scrollY - headerHeight - 24,
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  // Advance only at a section boundary so the body of each project stays scrollable.
+  const entrances = [...document.querySelectorAll('#projects > .section-heading, #contact')];
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const nextEntrance = (delta = 0) => {
+    if (motion.matches || document.querySelector('dialog[open]')) return null;
+    if (window.scrollY < 80) return entrances[0];
+    return entrances.slice(1).find(heading => {
+      const top = heading.getBoundingClientRect().top;
+      return top > innerHeight * .55 && top <= Math.max(innerHeight, delta + 105);
+    });
   };
-  window.addEventListener('wheel', (event) => {
-    if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-    if (event.deltaY < 0) { entryScrollUntil = 0; entryWheelDelta = 0; return; }
-    if (performance.now() < entryScrollUntil) { event.preventDefault(); return; }
-    if (event.deltaY > 0 && entryEligible()) {
-      const now = performance.now();
-      entryWheelDelta = now - entryWheelTime < 200 ? entryWheelDelta + event.deltaY : event.deltaY;
-      entryWheelTime = now;
-      if (entryWheelDelta > 24) { event.preventDefault(); entryWheelDelta = 0; enterProjects(); }
+  let settleUntil = 0;
+  function enterSection(heading) {
+    const offset = document.querySelector('.site-header').offsetHeight + (heading.id === 'contact' ? 0 : 24);
+    const distance = heading.getBoundingClientRect().top - offset;
+    if (distance <= 0) return;
+    settleUntil = performance.now() + 650;
+    window.scrollBy({ top: distance, behavior: 'smooth' });
+  }
+  window.addEventListener('wheel', event => {
+    if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || document.querySelector('dialog[open]')) return;
+    if (event.deltaY <= 0) { settleUntil = 0; return; }
+    if (performance.now() < settleUntil) { event.preventDefault(); return; }
+    const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
+    const target = nextEntrance(pixels);
+    if (target && pixels >= 3) {
+      event.preventDefault();
+      enterSection(target);
     }
   }, { passive: false });
-  let entryTouch = null;
-  window.addEventListener('touchstart', (event) => {
-    entryTouch = event.touches.length === 1 && entryEligible() ? event.touches[0].clientY : null;
+  let swipe;
+  window.addEventListener('touchstart', event => {
+    swipe = event.touches.length === 1 ? { start: event.touches[0], target: nextEntrance() } : null;
   }, { passive: true });
-  window.addEventListener('touchend', (event) => {
-    if (entryTouch !== null && entryTouch - event.changedTouches[0].clientY > 50) enterProjects();
-    entryTouch = null;
+  window.addEventListener('touchend', event => {
+    if (!swipe || event.touches.length) return;
+    const end = event.changedTouches[0];
+    const dy = swipe.start.clientY - end.clientY;
+    const target = swipe.target || nextEntrance();
+    if (target && dy > 50 && dy > Math.abs(swipe.start.clientX - end.clientX)) enterSection(target);
+    swipe = null;
   }, { passive: true });
   document.querySelectorAll('.interest-baseball').forEach((trigger) => {
     const interestDialog = document.getElementById(trigger.getAttribute('aria-controls'));
