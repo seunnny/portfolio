@@ -19,6 +19,17 @@
       delay += 125;
     }
   }
+  // Finish the entrance once, even when focus moves from an icon to its dialog.
+  const hero = document.querySelector('.hero');
+  function finishEntrance() {
+    for (const animation of hero.getAnimations({ subtree: true })) {
+      if (['hero-arrive', 'hero-type'].includes(animation.animationName)) animation.finish();
+    }
+    hero.removeEventListener('focusin', finishEntrance);
+    hero.removeEventListener('click', finishEntrance, true);
+  }
+  hero.addEventListener('focusin', finishEntrance);
+  hero.addEventListener('click', finishEntrance, true);
   const { experience } = window.PORTFOLIO;
   const projectOrder = ['eodilog', 'fit', 'safy', 'sqlp', 'galsu'];
   const projects = [...window.PORTFOLIO.projects].sort((a, b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id));
