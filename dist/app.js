@@ -188,7 +188,8 @@
   const fitCaseDetail = (project, section, index) => `<div class="fit-case-detail">
     <p class="case-skills">${escape(section.skills)}</p><p>${escape(section.body)}</p>
     <p class="case-result">${highlightResult(section.result)}</p>
-    ${project.id === 'safy' ? safyCaseMedia(project, index) : project.id === 'sqlp' ? sqlpCaseMedia(project, index) : project.id === 'galsu' ? galsuCaseMedia(project, index) : fitCaseMedia(project, index)}
+    ${section.flow ? `<figure class="fit-pipeline"><ol>${section.flow.map(([label, action], i) => `<li><span>0${i + 1} · ${escape(label)}</span><strong>${escape(action)}</strong></li>`).join('')}</ol></figure>`
+      : project.id === 'safy' ? safyCaseMedia(project, index) : project.id === 'sqlp' ? sqlpCaseMedia(project, index) : project.id === 'galsu' ? galsuCaseMedia(project, index) : fitCaseMedia(project, index)}
     <h3>${escape(section.detailTitle)}</h3><ul class="eodilog-technical-notes">${section.details.map(item => `<li>${escape(item)}</li>`).join('')}</ul>
   </div>`;
   const caseDetail = (project, section, index) => ['fit', 'safy', 'sqlp', 'galsu'].includes(project.id) ? fitCaseDetail(project, section, index) : `<div class="eodilog-problem-detail"><div class="case-copy"><p class="eyebrow">${escape(section.kind)}</p>

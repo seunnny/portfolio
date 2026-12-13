@@ -574,3 +574,7 @@ p,.case-details li{text-align:left;text-indent:0;word-break:keep-all;overflow-wr
   .safy-work-screens{gap:12px}
   .work-roles dd{font-size:13px}
 }
+
+@media(min-width:741px){
+  .project-story-sqlp .eodilog-problem-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
