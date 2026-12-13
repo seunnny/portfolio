@@ -31,7 +31,7 @@
   hero.addEventListener('focusin', finishEntrance);
   hero.addEventListener('click', finishEntrance, true);
   const { experience } = window.PORTFOLIO;
-  const projectOrder = ['eodilog', 'fit', 'safy', 'sqlp', 'galsu'];
+  const projectOrder = ['fit', 'eodilog', 'safy', 'sqlp', 'galsu'];
   const projects = [...window.PORTFOLIO.projects].sort((a, b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id));
   const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // Escape source text first; highlighting never interprets content as markup.
@@ -85,7 +85,27 @@
     const img = project.images[index];
     return `<figure class="story-screen"><button class="screen-zoom${phoneClass(project, img)}" data-screen="${index}" aria-label="${escape(screenName(project, index))} 화면 크게 보기"><img src="${img.src}" alt="${escape(img.alt)}" width="${img.width}" height="${img.height}" loading="lazy"><span class="zoom-label" aria-hidden="true">크게 보기 ↗</span></button><figcaption><strong>${escape(screenName(project, index))}</strong></figcaption></figure>`;
   };
-  const fitIntro = (project) => `<section class="story-overview fit-overview"><div class="story-overview-heading"><h3>기업을 읽고, 나만의 답변을 준비하세요</h3></div>${screenFigure(project, 0)}</section>`;
+  const fitPipeline = `<figure class="fit-pipeline fit-flow">
+    <figcaption>공시 데이터 파이프라인</figcaption>
+    <ol>
+      <li><span>01 · 수집</span><strong>DART API·공시 원문</strong></li>
+      <li><span>02 · 정제</span><strong>Spark 파싱</strong></li>
+      <li><span>03 · 검증 및 적재</span><strong>매출 검산·PostgreSQL 적재</strong></li>
+      <li><span>04 · 서비스 연동</span><strong>기업 분석 화면</strong></li>
+    </ol>
+  </figure>`;
+  const fitIntro = project => `
+    <section class="fit-results" aria-labelledby="fit-results-title">
+      <h3 id="fit-results-title">주요 성과<span lang="en">Highlights</span></h3>
+      <dl class="fit-metrics">
+        <div><dt>처리 대상 기업</dt><dd><strong>2,516</strong>개사</dd></div>
+        <div><dt>처리한 공시 문서</dt><dd><strong>11,580</strong>건</dd></div>
+        <div><dt>분당 추출 처리량</dt><dd>약 <strong>2.35</strong>배</dd></div>
+      </dl>
+      <p class="fit-basis">당시 서버에서 측정한 추출 처리량 <span>분당 8.1건 → 약 19건</span></p>
+      ${fitPipeline}
+    </section>
+    <section class="story-overview fit-overview"><div class="story-overview-heading"><h3>기업을 읽고, 나만의 답변을 준비하세요</h3></div>${screenFigure(project, 0)}</section>`;
   const galsuIntro = (project) => `<section class="story-overview fit-overview"><div class="story-overview-heading"><h3>대전 여행, 휠체어로도 갈 수 있을까?<br>출발 전에 3D로 길을 살펴보세요</h3></div>${screenFigure(project, 0)}</section>`;
   const galsuCaseMedia = (project, index) => `<div class="fit-case-media">${(index === 0 ? [1, 2] : index === 1 ? [3] : [4]).map(i => screenFigure(project, i)).join('')}</div>`;
   const sqlpIntro = (project) => `<section class="story-overview fit-overview"><div class="story-overview-heading"><h3>맞힌 SQL 문제도 설명이 막힌다면?<br>내 풀이에서 복습할 개념을 찾아보세요</h3></div>${screenFigure(project, 0)}</section>`;
@@ -97,7 +117,7 @@
       ? `<div class="safy-pair safy-comparison">${[3, 4].map(i => screenFigure(project, i)).join('')}</div>`
       : `<div class="fit-case-media">${screenFigure(project, 5)}</div>`;
   const fitCaseMedia = (project, index) => {
-    if (index === 0) return `<figure class="fit-pipeline"><ol><li><span>01 · 수집</span><strong>DART API·원문</strong></li><li><span>02 · 처리</span><strong>정제·Spark 파싱</strong></li><li><span>03 · 검증·적재</span><strong>시드 → PostgreSQL</strong></li><li><span>04 · 전달</span><strong>API → 기업 분석</strong></li></ol><figcaption>공시 데이터가 서비스 화면에 전달되는 흐름</figcaption></figure>`;
+    if (index === 0) return fitPipeline;
     return `<div class="fit-case-media">${screenFigure(project, index === 1 ? 2 : 1)}</div>`;
   };
   const fitFrontend = (project) => `<section class="frontend-contribution fit-frontend"><p class="eyebrow">FRONTEND CONTRIBUTION</p><h3>${escape(project.frontend.title)}</h3><p>${escape(project.frontend.body)}</p><div class="fit-frontend-examples">${project.frontend.items.map((item, i) => `<div class="fit-frontend-example"><p>${escape(item)}</p>${screenFigure(project, [3, 4, 5][i])}</div>`).join('')}</div></section>`;
@@ -211,6 +231,76 @@
     document.body.classList.add('dialog-open');
     caseDialog.querySelector('[data-case-close]').focus({ preventScroll: true });
   });
+  // Illustrative records only. No employer data is embedded in the examples.
+  const exampleTable = (headers, rows) => `<table><thead><tr>${headers.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(([label,...values]) => `<tr><th scope="row">${label}</th>${values.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const samplePairs = [[3,4],[3,3],[4,3],[2,3],[3,4],[4,4],[3,2],[2,3],[4,3],[3,4],[2,2],[4,4]];
+  const sampleId = i => 'P' + String(i + 1).padStart(2,'0');
+  const sampleBars = (items, max) => `<div class="sample-bars">${items.map(([label,value,unit]) =>
+    `<div><span>${label}</span><i aria-hidden="true"><b style="width:${100*value/max}%"></b></i><strong>${value}${unit}</strong></div>`).join('')}</div>`;
+  function analysisExample(key) {
+    let title, visual, insight, more, moreLabel;
+    if (key === '0') {
+      title = '사전·사후 설문에서 같은 응답자 찾기';
+      visual = `<div class="sample-counts"><span>사전 <b>14건</b></span><span>사후 <b>13건</b></span><span>최종 매칭 <b>12명</b></span></div>` +
+        exampleTable(['식별키','사전','사후','처리 기준'],[
+          ['P01','1건','1건','분석 포함'],['P02','2건','1건','중복 1건 제외'],
+          ['P13','1건','없음','사후 누락'],['P14','없음','1건','사전 누락']
+        ]);
+      insight = '사전 설문에서 중복 1건을 제거한 뒤, 두 시점에 모두 응답한 12명만 비교했습니다.';
+      moreLabel = '전체 매칭표 보기 · 가상 식별키 14개';
+      more = exampleTable(['식별키','사전','사후','분석'],Array.from({length:14},(_,i)=>[sampleId(i),i===13?'없음':i===1?'2건':'1건',i===12?'없음':'1건',i<12?'포함':'제외']));
+    } else if (key === '1') {
+      title = '교육 후 협업 점수는 얼마나 달라졌을까?';
+      // Two-sided paired t-test on post minus pre. n=12, df=11.
+      const means = [0,1].map(k=>(samplePairs.reduce((s,p)=>s+p[k],0)/samplePairs.length).toFixed(2));
+      visual = `<p>동일 응답자 12명 · 5점 척도 평균</p>${sampleBars([['교육 전',means[0],'점'],['교육 후',means[1],'점']],5)}
+        <div class="sample-test">대응표본 t검정 · 양측 <strong>t(11) = 0.69　p = 0.504</strong></div>`;
+      insight = '평균은 0.17점 올랐지만, 유의수준 5%에서 통계적으로 유의한 차이는 확인되지 않았습니다.';
+      moreLabel = '응답자별 점수와 변화량 보기';
+      more = exampleTable(['식별키','교육 전','교육 후','변화'],samplePairs.map(([a,b],i)=>[sampleId(i),a,b,(b>a?'+':'')+(b-a)]));
+    } else if (key === '2') {
+      title = '경력개발과 함께 등장한 키워드';
+      const words = ['경력개발','직무만족','조직몰입','이직의도'];
+      const titles = [[0,1,2],[0,1],[0,2],[0,1,3],[0,1],[0,2],[1,2],[0,3],[2,3],[0,1]];
+      const counts = words.map((_,i)=>titles.filter(row=>row.includes(i)).length);
+      const coords = [[82,62],[215,62],[82,157],[215,157]];
+      const links = [];
+      words.forEach((word,i)=>words.slice(i+1).forEach((other,j)=>{
+        const end=i+j+1;
+        const count=titles.filter(row=>row.includes(i)&&row.includes(end)).length;
+        if(count>=2) links.push([i,end,count]);
+      }));
+      visual = `<p>가상 논문 제목 10개 · 한 제목에서 함께 나온 횟수가 2회 이상인 단어만 연결</p>
+        <div class="sample-network"><svg viewBox="0 0 296 216" role="img" aria-label="${links.map(([i,j,n])=>words[i]+'과 '+words[j]+' '+n+'회').join(', ')}">
+        ${links.map(([i,j,n])=>`<line x1="${coords[i][0]}" y1="${coords[i][1]}" x2="${coords[j][0]}" y2="${coords[j][1]}" stroke="#bbb18a" stroke-width="${n*1.7}"/>`).join('')}
+        ${coords.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${25+counts[i]*1.8}" fill="${i===0?'#f3e58d':'#fffef8'}" stroke="#d8cc91"/><text x="${x}" y="${y+4}" text-anchor="middle" fill="#292a24" font-size="12" font-weight="650">${words[i]}</text>`).join('')}
+        </svg>${sampleBars(words.map((w,i)=>[w,counts[i],'회']),10)}</div><p>원 크기는 등장 빈도, 선 굵기는 함께 등장한 횟수를 나타냅니다.</p>`;
+      insight = '경력개발이 등장한 8개 제목 중 5개에 직무만족이 함께 나왔습니다. 두 단어가 가장 자주 등장한 조합입니다.';
+      moreLabel = '제목별 키워드와 공출현 횟수 보기';
+      more = exampleTable(['제목 번호','추출 키워드'],titles.map((row,i)=>[i+1,row.map(k=>words[k]).join(' · ')])) + exampleTable(['키워드 조합','공출현'],links.map(([i,j,n])=>[words[i]+' · '+words[j],n+'회']));
+    } else {
+      title = '웹사이트 개선 요청을 복수응답으로 집계하기';
+      const responses = [[0,1],[0,2],[0],[1],[0,1],[0,2],[1],[2],[0],[0,1]];
+      const groups = ['검색','메뉴 구조','모바일 UX'];
+      const selections = responses.flat().length;
+      const pct = (n,total) => (100*n/total).toFixed(1)+'%';
+      visual = `<p>응답자 10명 · 복수응답 15건</p>` + exampleTable(['분류','선택 수','응답자 기준','선택 수 기준'],groups.map((g,i)=>{
+        const count = responses.filter(row=>row.includes(i)).length;
+        return [g,count+'건',pct(count,responses.length),pct(count,selections)];
+      }).concat([['합계','15건','150.0%','100.0%']]));
+      insight = '검색 개선을 요청한 사람은 10명 중 7명(70%)입니다. 전체 선택 15건 중 검색의 비중은 46.7%로, 집계 기준에 따라 값이 달라집니다.';
+      moreLabel = '자유서술 의견 분류 예시 보기';
+      more = exampleTable(['가상 의견','분류'],[['검색 결과와 메뉴 위치를 찾기 어려워요.','검색 · 메뉴 구조'],['휴대폰에서 검색창이 너무 작아요.','검색 · 모바일 UX'],['휴대폰에서 버튼을 누르기 어려워요.','모바일 UX']]);
+    }
+    return `<figure class="analysis-sample">
+      <figcaption><span>가상 데이터로 재현</span><strong>${title}</strong></figcaption>
+      ${visual}
+      <p class="sample-insight">${insight}</p>
+      <details><summary>${moreLabel}</summary>${more}</details>
+      <p class="sample-disclaimer">분석 과정을 설명하기 위해 만든 예시이며 실제 회사 자료와 결과는 포함하지 않았습니다.</p>
+    </figure>`;
+  }
   document.querySelector('#experience-list').addEventListener('click', (event) => {
     const trigger = event.target.closest('[data-experience]');
     if (!trigger) return;
@@ -221,8 +311,8 @@
     caseDialog.querySelector('#case-dialog-title').textContent = extra ? '함께 맡은 일' : item.shortTitle;
     caseDialog.querySelector('[data-case-close]').setAttribute('aria-label', '업무 상세 닫기');
     caseDialog.querySelector('.case-dialog-content').innerHTML = extra
-      ? `<div class="experience-modal-copy"><p>${escape(overview.extraTitle)}</p><ul class="eodilog-technical-notes">${overview.extraDetails.map(detail => `<li>${escape(detail)}</li>`).join('')}</ul></div>`
-      : `<div class="experience-modal-copy"><p class="case-skills">${escape(item.skills)}</p><p>${highlightWork(item.body)}</p><p class="experience-modal-result">${highlightResult(item.result)}</p><h3>${escape(item.detailTitle)}</h3><ul class="eodilog-technical-notes">${item.details.map(detail => `<li>${highlightWork(detail)}</li>`).join('')}</ul></div>`;
+      ? `<div class="experience-modal-copy"><p>${escape(overview.extraTitle)}</p>${analysisExample(trigger.dataset.experience)}<h3>집계와 검수 과정</h3><ul class="eodilog-technical-notes">${overview.extraDetails.map(detail => `<li>${escape(detail)}</li>`).join('')}</ul></div>`
+      : `<div class="experience-modal-copy"><p class="case-skills">${escape(item.skills)}</p><p>${highlightWork(item.body)}</p><p class="experience-modal-result">${highlightResult(item.result)}</p>${analysisExample(trigger.dataset.experience)}<h3>${escape(item.detailTitle)}</h3><ul class="eodilog-technical-notes">${item.details.map(detail => `<li>${highlightWork(detail)}</li>`).join('')}</ul></div>`;
     caseDialog.showModal();
     caseDialog.scrollTop = 0;
     document.body.classList.add('dialog-open');
