@@ -590,16 +590,19 @@ p,.case-details li{text-align:left;text-indent:0;word-break:keep-all;overflow-wr
 .fit-basis span{white-space:nowrap}
 .fit-basis span::before{content:"· ";margin:0 3px}
 .fit-flow figcaption{margin:0 0 14px;font-size:15px;color:var(--ink);font-weight:700}
-.fit-flow ol{grid-template-columns:1fr .85fr 1.35fr .9fr;gap:28px}
+.fit-flow ol{grid-template-columns:max-content 1fr max-content 1fr max-content 1fr max-content;gap:0}
 .fit-flow ol li{position:relative;padding:0;border:0;word-break:keep-all}
 .fit-flow span{font-size:12px}
 .fit-flow strong{font-size:14px}
-.fit-flow li:not(:last-child)::after{content:"→";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--accent)}
+@media(min-width:801px){
+  .fit-flow ol li:not(:last-child){display:grid;grid-column:span 2;grid-template-columns:subgrid}
+  .fit-flow li:not(:last-child)::after{content:"→";grid-area:1 / 2 / 3 / 3;place-self:center;color:var(--accent)}
+  .fit-flow strong{display:block}
+}
 @media(max-width:800px){
   .fit-flow ol{grid-template-columns:1fr;gap:0}
   .fit-flow ol li{display:grid;grid-template-columns:36% 1fr;align-items:center;padding:10px 0;gap:5px}
   .fit-flow ol li:nth-child(n+2){border-top:1px solid #e8dfaa}
-  .fit-flow li:not(:last-child)::after{content:none}
   .fit-flow figcaption{margin:0 0 4px}
   .fit-flow strong{font-size:13px}
   .fit-metrics dt{font-size:12px}
@@ -654,3 +657,9 @@ p,.case-details li{text-align:left;text-indent:0;word-break:keep-all;overflow-wr
 }
 
 @media(max-width:640px){.hero-description>p{word-break:keep-all;text-wrap:balance}}
+
+@media(max-width:375px){
+  .fit-flow{padding-inline:8px}
+  .fit-flow ol li{grid-template-columns:72px minmax(0,1fr)}
+  .fit-flow strong{font-size:12px}
+}
