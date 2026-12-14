@@ -364,6 +364,20 @@ window.PORTFOLIO = {
       ],
       "shortTitle": "추출 병목과 실패 문서 재처리",
       "summary": "병렬 실행·실패 문서 재처리 — 당시 서버에서 분당 8.1 → 약 19문서"
+    },
+    {
+      "title": "04. PostgreSQL 재적재 오류 해결",
+      "shortTitle": "PostgreSQL 재적재 오류 해결",
+      "summary": "부분 UNIQUE 인덱스의 조건을 UPSERT에 반영",
+      "skills": "SQL · PostgreSQL · UPSERT",
+      "body": "일부 행에만 중복을 제한하는 인덱스가 생기자 기존 적재 코드가 실패했습니다. 열 이름만으로는 PostgreSQL이 중복을 판단할 인덱스를 찾을 수 없었습니다.",
+      "result": "PostgreSQL 재적재 테스트 통과 · 적재 설정에서 인덱스 조건을 읽어 ON CONFLICT에 반영했습니다.",
+      "sqlExample": "CREATE UNIQUE INDEX current_id\nON sales (corp) WHERE active;\n\nINSERT INTO sales\n  (corp, amount, active)\nVALUES ('A', 120, true)\nON CONFLICT (corp)\n  WHERE active\nDO UPDATE SET\n  amount = EXCLUDED.amount;",
+      "detailTitle": "같은 기업의 매출을 다시 넣으면?",
+      "details": [
+        "가상 데이터에서 A사의 이전 매출은 80, 현재 매출은 100입니다. 현재 행에만 기업별로 하나의 값을 허용합니다.",
+        "현재 매출을 120으로 다시 넣으면 100이 120으로 바뀌고 이전 매출 80은 유지됩니다. 같은 입력을 반복해도 총 2행입니다."
+      ]
     }
   ],
   "frontend": {
@@ -429,7 +443,7 @@ window.PORTFOLIO = {
   "reflection": "처리 대상을 2,516개사로 늘리면서 매출을 검산하고, 데이터가 급감하면 적재 전에 멈추도록 했습니다.",
   "workGroups": [
     {"title": "공시 데이터 파이프라인 확장", "body": "인계받은 파이프라인에서 공시 수집·정제부터 Spark 파싱과 DB 적재까지 처리 범위를 넓혔습니다."},
-    {"title": "매출 검산과 적재 검증", "body": "DB와 API의 매출을 대조하고, 적재 전 데이터가 과도하게 삭제되지 않도록 검증 절차를 추가했습니다."},
+    {"title": "매출 검산과 SQL 적재 검증", "body": "DB와 API의 매출을 대조하고 과도한 삭제를 차단했습니다. PostgreSQL의 부분 UNIQUE 인덱스에 맞춰 UPSERT 조건을 수정했습니다."},
     {"title": "추출 작업 운영", "body": "서버 부하를 확인해 추출 작업을 세 묶음으로 나눠 병렬 실행하고, 실패한 문서만 다시 처리했습니다."},
     {"title": "기업 탐색과 지원서 작성 화면", "body": "기업 검색·산업 비교 화면을 구현하고, 기업 분석과 자기소개서 입력 화면을 개선했습니다."}
   ]

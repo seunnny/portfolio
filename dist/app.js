@@ -208,7 +208,7 @@
   const fitCaseDetail = (project, section, index) => `<div class="fit-case-detail">
     <p class="case-skills">${escape(section.skills)}</p><p>${escape(section.body)}</p>
     <p class="case-result">${highlightResult(section.result)}</p>
-    ${section.flow ? `<figure class="fit-pipeline"><ol>${section.flow.map(([label, action], i) => `<li><span>0${i + 1} · ${escape(label)}</span><strong>${escape(action)}</strong></li>`).join('')}</ol></figure>`
+    ${section.sqlExample ? `<figure class="fit-sql"><figcaption>SQL 예시 · 가상 매출 데이터로 재현</figcaption><pre><code>${escape(section.sqlExample)}</code></pre></figure>` : section.flow ? `<figure class="fit-pipeline"><ol>${section.flow.map(([label, action], i) => `<li><span>0${i + 1} · ${escape(label)}</span><strong>${escape(action)}</strong></li>`).join('')}</ol></figure>`
       : project.id === 'safy' ? safyCaseMedia(project, index) : project.id === 'sqlp' ? sqlpCaseMedia(project, index) : project.id === 'galsu' ? galsuCaseMedia(project, index) : fitCaseMedia(project, index)}
     <h3>${escape(section.detailTitle)}</h3><ul class="eodilog-technical-notes">${section.details.map(item => `<li>${escape(item)}</li>`).join('')}</ul>
   </div>`;
